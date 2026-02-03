@@ -79,4 +79,4 @@ sh.echo("test", _debug: true)                   # Shows debug info
 
 ---
 
-**Next:** [Command Chaining](Command-Chaining.md)
+**Next:** [Command Chaining](Command-Chaining)
