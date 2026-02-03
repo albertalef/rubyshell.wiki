@@ -84,4 +84,4 @@ Each command in the pipeline will be logged individually.
 
 ---
 
-**Next:** [Snippets](Snippets.md)
+**Next:** [Snippets](Snippets)
