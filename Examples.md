@@ -133,6 +133,44 @@ rescue RubyShell::CommandError => e
 end
 ```
 
+## Parsing Command Output
+
+Use the `_parse` option to automatically parse command output into Ruby objects.
+
+```ruby
+require "rubyshell/parsers/json"
+
+sh do
+  # Parse JSON output from kubectl
+  pods = kubectl("get", "pods", o: "json", _parse: :json)
+  pods[:items].each do |pod|
+    puts "#{pod[:metadata][:name]} - #{pod[:status][:phase]}"
+  end
+end
+```
+
+```ruby
+require "rubyshell/parsers/yaml"
+
+sh do
+  # Parse YAML configuration
+  config = cat("config.yml", _parse: :yaml)
+  puts "Database: #{config[:database][:host]}"
+end
+```
+
+```ruby
+require "rubyshell/parsers/csv"
+
+sh do
+  # Parse CSV data
+  rows = cat("data.csv", _parse: :csv)
+  rows.each do |row|
+    puts row.join(" | ")
+  end
+end
+```
+
 ## Interactive Cleanup Script
 
 ```ruby
