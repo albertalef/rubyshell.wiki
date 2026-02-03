@@ -1,6 +1,6 @@
-# RubyShell Debugger
+# Debugging
 
-The debugger provides detailed logging for command execution, useful for troubleshooting and understanding command behavior.
+RubyShell provides debug mode for detailed command execution logging.
 
 ## Enabling Debug Mode
 
@@ -40,7 +40,7 @@ RubyShell.debug = false  # Disable when done
 
 ## Debug Output
 
-When debug mode is enabled, each command logs the following information:
+When debug mode is enabled, each command logs:
 
 ```
 Executed: echo hello
@@ -69,3 +69,19 @@ RubyShell.logger = Logger.new("rubyshell.log")
 # Set log level
 RubyShell.log_level = :debug  # :debug, :info, :warn, :error
 ```
+
+## Debugging Pipelines
+
+Debug mode works with command chains too:
+
+```ruby
+sh(debug: true) do
+  chain { cat("file.txt") | grep("error") | wc("-l") }
+end
+```
+
+Each command in the pipeline will be logged individually.
+
+---
+
+**Next:** [Snippets](Snippets.md)
