@@ -71,10 +71,63 @@ Options starting with `_` are RubyShell-specific and not passed to the command:
 |--------|-------------|
 | `_stdin` | Pipe input to the command |
 | `_debug` | Enable debug output for this command |
+| `_parse` | Parse output as structured data (`:json`, `:yaml`, `:csv`) |
 
 ```ruby
 sh.wc(l: true, _stdin: "line1\nline2\nline3")  # wc -l (with stdin)
 sh.echo("test", _debug: true)                   # Shows debug info
+```
+
+## Output Parsing with `_parse`
+
+Automatically parse command output into Ruby data structures.
+
+**Note:** Parsers must be required manually before use:
+
+```ruby
+require "rubyshell/parsers/json"
+require "rubyshell/parsers/yaml"
+require "rubyshell/parsers/csv"
+```
+
+### JSON
+
+```ruby
+result = sh.echo('{"name": "Ruby", "version": 3}', _parse: :json)
+# => {"name" => "Ruby", "version" => 3}
+
+result["name"]  # => "Ruby"
+```
+
+### YAML
+
+```ruby
+result = sh.cat("config.yml", _parse: :yaml)
+# => {"database" => {"host" => "localhost", "port" => 5432}}
+
+result["database"]["host"]  # => "localhost"
+```
+
+### CSV
+
+```ruby
+result = sh.cat("data.csv", _parse: :csv)
+# => [["name", "age"], ["Alice", "30"], ["Bob", "25"]]
+
+result.first  # => ["name", "age"] (header row)
+```
+
+### Real-world Examples
+
+```ruby
+# Parse Docker container info
+containers = sh.docker("inspect", "mycontainer", _parse: :json)
+
+# Parse kubectl output
+pods = sh.kubectl("get", "pods", o: "yaml", _parse: :yaml)
+
+# Parse AWS CLI output
+instances = sh.aws("ec2", "describe-instances", output: "json", _parse: :json)
 ```
 
 ---
