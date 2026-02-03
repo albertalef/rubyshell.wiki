@@ -48,4 +48,4 @@ If you see your current directory printed, RubyShell is working correctly.
 
 ---
 
-**Next:** [Basic Usage](Basic-Usage.md)
+**Next:** [Basic Usage](Basic-Usage)
