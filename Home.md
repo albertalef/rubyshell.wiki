@@ -24,24 +24,24 @@ end
 ## Pages
 
 ### Getting Started
-- [Installation](Installation.md) - How to install and require RubyShell
-- [Basic Usage](Basic-Usage.md) - Core concepts and first steps
+- [Installation](Installation) - How to install and require RubyShell
+- [Basic Usage](Basic-Usage) - Core concepts and first steps
 
 ### Core Features
-- [Arguments and Options](Arguments-and-Options.md) - Flags, options, and argument handling
-- [Command Chaining](Command-Chaining.md) - Pipes, redirects, and building pipelines
-- [Error Handling](Error-Handling.md) - Working with CommandError exceptions
+- [Arguments and Options](Arguments-and-Options) - Flags, options, and argument handling
+- [Command Chaining](Command-Chaining) - Pipes, redirects, and building pipelines
+- [Error Handling](Error-Handling) - Working with CommandError exceptions
 
 ### Reference
-- [Overwritten Methods](Overwritten-Methods.md) - Special behavior for `cd`, `ls`, and `clear`
-- [Debugging](Debugging.md) - Debug mode and logging
+- [Overwritten Methods](Overwritten-Methods) - Special behavior for `cd`, `ls`, and `clear`
+- [Debugging](Debugging) - Debug mode and logging
 
 ### Extras
-- [Snippets](Snippets.md) - Zsh plugin for terminal integration
-- [Examples](Examples.md) - Real-world usage examples
+- [Snippets](Snippets) - Zsh plugin for terminal integration
+- [Examples](Examples) - Real-world usage examples
 
 ### Roadmap
-- [Next Steps](Next-Steps.md) - Planned features and improvements
+- [Next Steps](Next-Steps) - Planned features and improvements
 
 ## Quick Example
 
