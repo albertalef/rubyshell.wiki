@@ -70,4 +70,4 @@ The implementation can be found in `lib/rubyshell/overwrited_commands.rb` in the
 
 ---
 
-**Next:** [Debugging](Debugging.md)
+**Next:** [Debugging](Debugging)
